@@ -53,7 +53,20 @@ class SearchEngine(chunks: List<Chunk>, private val glossario: Map<String, List<
         val n = norm(query)
         val extra = glossario.filterKeys { Regex("\\b" + Regex.escape(norm(it)) + "\\b").containsMatchIn(n) }
             .values.flatten()
-        return tokens(query) + extra.flatMap { tokens(it) }
+        return tokens(query) + splitUnknown(query) + extra.flatMap { tokens(it) }
+    }
+
+    /** Parole composte non presenti nel regolamento ("autoeliminazione") -> due parti note ("auto", "eliminazione"). */
+    private fun splitUnknown(query: String): List<String> {
+        val out = ArrayList<String>()
+        for (w in Regex("[a-z0-9]+").findAll(norm(query)).map { it.value }) {
+            if (w.length < 8 || stem(w) in df) continue
+            for (i in 3 until w.length - 2) {
+                val a = w.substring(0, i); val b = w.substring(i)
+                if (a !in STOP && b.length >= 4 && stem(a) in df && stem(b) in df) { out += stem(a); out += stem(b); break }
+            }
+        }
+        return out
     }
 
     companion object {
@@ -68,7 +81,9 @@ class SearchEngine(chunks: List<Chunk>, private val glossario: Map<String, List<
 
         fun tokens(s: String): List<String> = Regex("[a-z0-9]+").findAll(norm(s)).map { it.value }
             .filter { it.length > 1 && it !in STOP }
-            .map { if (it.length > STEM) it.substring(0, STEM) else it }
+            .map { stem(it) }
             .toList()
+
+        fun stem(w: String) = if (w.length > STEM) w.substring(0, STEM) else w
     }
 }
