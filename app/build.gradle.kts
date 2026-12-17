@@ -1,0 +1,45 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "it.softairtools.arbitroai"
+    compileSdk = 35
+    defaultConfig {
+        applicationId = "it.softairtools.arbitroai"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 1
+        versionName = "0.1"
+    }
+    buildTypes {
+        release { isMinifyEnabled = false }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+    sourceSets["main"].assets.srcDirs(layout.buildDirectory.dir("generated/corpusAssets"))
+}
+
+// Copia corpus e glossario dentro gli asset dell'APK
+val copyCorpus by tasks.registering(Copy::class) {
+    from(rootProject.file("corpus/figt_corpus.jsonl"), rootProject.file("corpus/glossario.json"))
+    into(layout.buildDirectory.dir("generated/corpusAssets"))
+}
+tasks.named("preBuild") { dependsOn(copyCorpus) }
+
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
+}
+
+tasks.withType<Test> {
+    systemProperty("repoRoot", rootProject.projectDir.absolutePath)
+    testLogging { showStandardStreams = true; events("passed", "failed") }
+}

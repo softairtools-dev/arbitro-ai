@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/disciplina"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@+id/btnTutte">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnTutte"
+            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="Tutte" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPlr"
+            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="PLR" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPcr"
+            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:text="PCR" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/microfono"
+        android:layout_width="match_parent" android:layout_height="96dp"
+        android:layout_marginTop="12dp" android:text="🎤  Fai una domanda"
+        android:textSize="22sp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:hint="…oppure scrivila qui">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/domanda" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:imeOptions="actionSearch"
+            android:inputType="text" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="4dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/stato" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:textSize="13sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/stop"
+            style="?attr/materialButtonOutlinedStyle" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Stop voce" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/risultati" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+</LinearLayout>
