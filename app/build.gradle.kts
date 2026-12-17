@@ -10,11 +10,22 @@ android {
         applicationId = "it.softairtools.arbitroai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
+    }
+    // Chiave fissa nel repo (privato): ogni build si installa sopra la precedente.
+    // Solo per installazione diretta sul telefono di Marco, non per il Play Store.
+    signingConfigs {
+        create("sideload") {
+            storeFile = file("arbitroai.keystore")
+            storePassword = "arbitroai-sideload"
+            keyAlias = "arbitroai"
+            keyPassword = "arbitroai-sideload"
+        }
     }
     buildTypes {
-        release { isMinifyEnabled = false }
+        debug { signingConfig = signingConfigs.getByName("sideload") }
+        release { isMinifyEnabled = false; signingConfig = signingConfigs.getByName("sideload") }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
