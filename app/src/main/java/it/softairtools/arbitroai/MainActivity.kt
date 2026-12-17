@@ -3,6 +3,8 @@ package it.softairtools.arbitroai
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
 import android.view.LayoutInflater
@@ -19,6 +21,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.textfield.TextInputEditText
 import java.util.Locale
+import java.util.concurrent.Executors
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
@@ -29,6 +32,12 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     private val adapter = HitAdapter { hit -> leggi(hit.chunk) }
 
     private lateinit var stato: TextView
+    private lateinit var risposta: TextView
+    private lateinit var scaricaAi: MaterialButton
+    private var ai: Ai? = null
+    private val bg = Executors.newSingleThreadExecutor()
+    private val ui = Handler(Looper.getMainLooper())
+    private var richiesta = 0
     private lateinit var domanda: TextInputEditText
 
     private val voce = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
@@ -42,6 +51,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         stato = findViewById(R.id.stato)
+        risposta = findViewById(R.id.risposta)
+        scaricaAi = findViewById(R.id.scaricaAi)
+        scaricaAi.setOnClickListener { Modello.avviaDownload(this); controllaModello() }
         domanda = findViewById(R.id.domanda)
 
         val chunks = Corpus.parseJsonl(assets.open("figt_corpus.jsonl").bufferedReader().readText())
@@ -65,6 +77,34 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             if (a == EditorInfo.IME_ACTION_SEARCH) { cerca(v.text.toString(), parla = true); true } else false
         }
         stato.text = "${chunks.count { it.inVigore }} regole caricate. Fai una domanda."
+        controllaModello()
+    }
+
+    /** Download del modello e avvio dell'AI. Senza modello l'app funziona come prima (solo ricerca). */
+    private fun controllaModello() {
+        if (ai != null || isDestroyed) return
+        val st = Modello.stato(this)
+        when {
+            st != null -> {
+                scaricaAi.visibility = View.GONE; stato.text = st
+                if (!st.startsWith("Download fallito")) ui.postDelayed({ controllaModello() }, 2000)
+                else scaricaAi.visibility = View.VISIBLE
+            }
+            Modello.pronto(this) -> {
+                scaricaAi.visibility = View.GONE
+                stato.text = "Avvio l'AI (può volerci mezzo minuto)…"
+                val path = Modello.file(this).absolutePath
+                bg.execute {
+                    try {
+                        val a = Ai(path); a.avvia()
+                        ui.post { ai = a; stato.text = "AI pronta (${a.backend}). Fai una domanda." }
+                    } catch (t: Throwable) {
+                        ui.post { stato.text = "AI non avviata: ${t.message}. Uso la sola ricerca." }
+                    }
+                }
+            }
+            else -> scaricaAi.visibility = View.VISIBLE
+        }
     }
 
     private fun ascolta() {
@@ -88,8 +128,26 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 disciplina = d; adapter.disciplina = d
             }
         }
-        val hits = engine.search(q, disciplina, k = 5)
-        adapter.submit(hits)
+        val hits = engine.search(q, disciplina, k = if (ai != null) 10 else 5)
+        val n = ++richiesta
+        risposta.visibility = View.GONE
+        adapter.submit(hits.take(5)); adapter.etichetta = "REGOLA PIÙ VICINA"
+        val a = ai
+        if (a != null && hits.isNotEmpty()) {
+            tts?.stop()
+            stato.text = "Ci penso…"
+            val d = disciplina
+            val t0 = System.currentTimeMillis()
+            bg.execute {
+                val r = try { a.rispondi(q, hits.map { it.chunk }, d) } catch (t: Throwable) { null }
+                ui.post {
+                    if (n != richiesta) return@post
+                    if (r == null) { stato.text = "Errore dell'AI: mostro la ricerca."; return@post }
+                    mostraAi(r, hits, parla, (System.currentTimeMillis() - t0) / 1000.0)
+                }
+            }
+            return
+        }
         if (hits.isEmpty()) {
             stato.text = "Non ho trovato nulla nel regolamento su questa domanda."
             if (parla) say("Non ho trovato nulla nel regolamento su questa domanda.")
@@ -97,6 +155,23 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
         stato.text = "Controlla che la regola risponda davvero alla domanda."
         if (parla) say("La regola più vicina che ho trovato è: " + Lettura.perVoce(hits.first().chunk, disciplina))
+    }
+
+    private fun mostraAi(r: RispostaAi, hits: List<SearchEngine.Hit>, parla: Boolean, sec: Double) {
+        val fonte = r.indice?.let { hits[it] }
+        risposta.visibility = View.VISIBLE
+        if (fonte != null) {
+            val c = fonte.chunk
+            risposta.text = r.testo + "\n\nFonte: " + c.riferimento.replace("Regolamento di Gioco PLR & PCR", "Reg. Gioco")
+            adapter.submit(listOf(fonte) + hits.filter { it !== fonte }.take(4)); adapter.etichetta = "FONTE"
+            stato.text = "Risposta in %.1f s. Controlla la fonte qui sotto.".format(sec)
+            if (parla) say(r.testo + " Fonte: " + c.riferimento.replace("Art.", "Articolo").replace("lett.", "lettera"))
+        } else {
+            risposta.text = "NON TROVATO NEL REGOLAMENTO\n\n" + r.testo
+            adapter.etichetta = "PIÙ VICINA (NON RISPONDE)"
+            stato.text = "Risposta in %.1f s. Nessun comma risponde: qui sotto i più vicini.".format(sec)
+            if (parla) say(r.testo)
+        }
     }
 
     private fun leggi(c: Chunk) = say(Lettura.perVoce(c, disciplina))
@@ -114,12 +189,18 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
     }
 
-    override fun onDestroy() { tts?.shutdown(); super.onDestroy() }
+    override fun onDestroy() {
+        tts?.shutdown(); ui.removeCallbacksAndMessages(null)
+        bg.execute { ai?.chiudi() }; bg.shutdown()
+        super.onDestroy()
+    }
 }
 
 class HitAdapter(private val onTap: (SearchEngine.Hit) -> Unit) : RecyclerView.Adapter<HitAdapter.VH>() {
     private var items: List<SearchEngine.Hit> = emptyList()
     var disciplina = "tutte"
+        set(v) { field = v; notifyDataSetChanged() }
+    var etichetta = "REGOLA PIÙ VICINA"
         set(v) { field = v; notifyDataSetChanged() }
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
@@ -138,6 +219,7 @@ class HitAdapter(private val onTap: (SearchEngine.Hit) -> Unit) : RecyclerView.A
     override fun onBindViewHolder(h: VH, i: Int) {
         val c = items[i].chunk
         h.badge.visibility = if (i == 0) View.VISIBLE else View.GONE
+        h.badge.text = etichetta
         h.itemView.setBackgroundResource(if (i == 0) R.drawable.card_top else R.drawable.card)
         h.rif.text = c.riferimento.replace("Regolamento di Gioco PLR & PCR", "Reg. Gioco") + (c.articoloTitolo?.let { " · $it" } ?: "") +
             (if (c.disciplina != "entrambe") " · solo ${c.disciplina}" else "")

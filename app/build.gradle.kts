@@ -10,8 +10,8 @@ android {
         applicationId = "it.softairtools.arbitroai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.1.3"
+        versionCode = 5
+        versionName = "0.2.0"
     }
     // Chiave fissa nel repo (privato): ogni build si installa sopra la precedente.
     // Solo per installazione diretta sul telefono di Marco, non per il Play Store.
@@ -46,6 +46,8 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
+    // AI on-device (Gemma via LiteRT-LM). Versione dinamica: la prima build fissa quella risolta.
+    implementation("com.google.ai.edge.litertlm:litertlm-android:latest.release")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }

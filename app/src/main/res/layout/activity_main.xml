@@ -47,6 +47,19 @@
         android:layout_height="wrap_content" android:layout_marginTop="8dp"
         android:textColor="@color/muted" android:textSize="13sp" />
 
+    <com.google.android.material.button.MaterialButton android:id="@+id/scaricaAi"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:visibility="gone"
+        android:text="SCARICA L'AI (2,6 GB, UNA VOLTA SOLA, CON WI-FI)"
+        android:textColor="@color/signal" app:strokeColor="@color/signal" />
+
+    <TextView android:id="@+id/risposta" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:background="@drawable/card_top" android:padding="14dp"
+        android:visibility="gone" android:textColor="@color/text" android:textSize="18sp"
+        android:lineSpacingMultiplier="1.15" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/risultati" android:layout_width="match_parent"
         android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp"
