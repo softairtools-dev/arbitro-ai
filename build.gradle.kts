@@ -1,7 +1,7 @@
 // litertlm 0.21 è compilata per Java 25 (class file 69): serve un D8/R8 più recente di quello di AGP 8.7
 buildscript {
     repositories { google(); mavenCentral() }
-    dependencies { classpath("com.android.tools:r8:+") }
+    dependencies { classpath("com.android.tools:r8:9.6.3") }
 }
 
 plugins {
