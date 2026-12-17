@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         domanda.setOnEditorActionListener { v, a, _ ->
             if (a == EditorInfo.IME_ACTION_SEARCH) { cerca(v.text.toString(), parla = true); true } else false
         }
-        stato.text = "Pronto. ${chunks.count { it.inVigore }} regole caricate, funziona senza rete."
+        stato.text = "${chunks.count { it.inVigore }} regole caricate. Fai una domanda."
     }
 
     private fun ascolta() {
@@ -81,6 +81,13 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     private fun cerca(q: String, parla: Boolean) {
+        // Se la domanda nomina PLR o PCR, filtro automaticamente
+        Lettura.disciplinaDaDomanda(q)?.let { d ->
+            if (d != disciplina) {
+                findViewById<MaterialButtonToggleGroup>(R.id.disciplina).check(if (d == "PLR") R.id.btnPlr else R.id.btnPcr)
+                disciplina = d; adapter.disciplina = d
+            }
+        }
         val hits = engine.search(q, disciplina, k = 5)
         adapter.submit(hits)
         if (hits.isEmpty()) {
@@ -88,8 +95,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             if (parla) say("Non ho trovato nulla nel regolamento su questa domanda.")
             return
         }
-        stato.text = "Regola più pertinente in alto. Tocca una voce per ascoltarla."
-        if (parla) leggi(hits.first().chunk)
+        stato.text = "Controlla che la regola risponda davvero alla domanda."
+        if (parla) say("La regola più vicina che ho trovato è: " + Lettura.perVoce(hits.first().chunk, disciplina))
     }
 
     private fun leggi(c: Chunk) = say(Lettura.perVoce(c, disciplina))
@@ -116,6 +123,7 @@ class HitAdapter(private val onTap: (SearchEngine.Hit) -> Unit) : RecyclerView.A
         set(v) { field = v; notifyDataSetChanged() }
 
     class VH(v: View) : RecyclerView.ViewHolder(v) {
+        val badge: TextView = v.findViewById(R.id.badge)
         val rif: TextView = v.findViewById(R.id.rif)
         val testo: TextView = v.findViewById(R.id.testo)
     }
@@ -129,7 +137,9 @@ class HitAdapter(private val onTap: (SearchEngine.Hit) -> Unit) : RecyclerView.A
 
     override fun onBindViewHolder(h: VH, i: Int) {
         val c = items[i].chunk
-        h.rif.text = c.riferimento + (c.articoloTitolo?.let { " · $it" } ?: "") +
+        h.badge.visibility = if (i == 0) View.VISIBLE else View.GONE
+        h.itemView.setBackgroundResource(if (i == 0) R.drawable.card_top else R.drawable.card)
+        h.rif.text = c.riferimento.replace("Regolamento di Gioco PLR & PCR", "Reg. Gioco") + (c.articoloTitolo?.let { " · $it" } ?: "") +
             (if (c.disciplina != "entrambe") " · solo ${c.disciplina}" else "")
         h.testo.text = Lettura.testo(c, disciplina) + (if (c.note.isNotEmpty()) "\n⚠ " + c.note.joinToString(" ") else "")
         h.itemView.setOnClickListener { onTap(items[i]) }

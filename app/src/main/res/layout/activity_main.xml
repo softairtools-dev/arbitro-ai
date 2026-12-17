@@ -2,48 +2,64 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:padding="16dp">
+    android:orientation="vertical" android:background="@color/bg"
+    android:paddingHorizontal="16dp" android:paddingTop="12dp"
+    android:fitsSystemWindows="true">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="ARBITRO AI" android:textColor="@color/signal" android:textSize="22sp"
+        android:textStyle="bold" android:letterSpacing="0.15" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Regolamento PLR &amp; PCR · Ed. 8 · funziona offline"
+        android:textColor="@color/muted" android:textSize="13sp" android:layout_marginBottom="12dp" />
 
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/disciplina"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@+id/btnTutte">
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnTutte"
-            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="wrap_content" android:text="Tutte" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnPlr"
-            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="wrap_content" android:text="PLR" />
-        <com.google.android.material.button.MaterialButton android:id="@+id/btnPcr"
-            style="?attr/materialButtonOutlinedStyle" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="wrap_content" android:text="PCR" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnTutte" style="@style/Seg"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="TUTTE" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPlr" style="@style/Seg"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="PLR" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPcr" style="@style/Seg"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="PCR" />
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/microfono"
-        android:layout_width="match_parent" android:layout_height="96dp"
-        android:layout_marginTop="12dp" android:text="🎤  Fai una domanda"
-        android:textSize="22sp" />
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:hint="…oppure scrivila qui">
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/domanda" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:imeOptions="actionSearch"
-            android:inputType="text" />
-    </com.google.android.material.textfield.TextInputLayout>
-
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layout_marginTop="4dp" android:gravity="center_vertical">
-        <TextView android:id="@+id/stato" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="wrap_content" android:textSize="13sp" />
+        android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:hint="Scrivi la domanda" app:boxStrokeColor="@color/signal"
+            app:hintTextColor="@color/signal" app:boxBackgroundColor="@color/surface">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/domanda" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:imeOptions="actionSearch"
+                android:inputType="text" android:textSize="17sp" android:textColor="@color/text" />
+        </com.google.android.material.textfield.TextInputLayout>
         <com.google.android.material.button.MaterialButton android:id="@+id/stop"
-            style="?attr/materialButtonOutlinedStyle" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:text="Stop voce" />
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content"
+            android:layout_height="56dp" android:layout_marginStart="8dp" android:text="STOP"
+            android:textColor="@color/muted" android:textSize="15sp" android:textStyle="bold" />
     </LinearLayout>
+
+    <TextView android:id="@+id/stato" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:textColor="@color/muted" android:textSize="13sp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/risultati" android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" />
+        android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp"
+        android:clipToPadding="false" android:paddingBottom="8dp" />
+
+    <!-- Microfono in basso: si raggiunge col pollice -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/microfono"
+        android:layout_width="match_parent" android:layout_height="88dp"
+        android:layout_marginBottom="16dp" android:layout_marginTop="4dp"
+        android:text="TOCCA E CHIEDI" android:textSize="22sp" android:textStyle="bold"
+        android:letterSpacing="0.08" app:icon="@drawable/ic_mic" app:iconSize="36dp"
+        app:iconGravity="textStart" app:iconPadding="12dp" app:cornerRadius="44dp"
+        app:backgroundTint="@color/signal" android:textColor="@color/on_signal"
+        app:iconTint="@color/on_signal" />
 </LinearLayout>

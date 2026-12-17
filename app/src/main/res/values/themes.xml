@@ -1,3 +1,24 @@
-<resources>
-    <style name="Theme.ArbitroAI" parent="Theme.Material3.DayNight.NoActionBar" />
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.ArbitroAI" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/signal</item>
+        <item name="colorOnPrimary">@color/on_signal</item>
+        <item name="colorSecondary">@color/olive</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+    </style>
+    <style name="Seg" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="strokeColor">@color/line</item>
+        <item name="android:textColor">@color/seg_text</item>
+        <item name="backgroundTint">@color/seg_bg</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
 </resources>

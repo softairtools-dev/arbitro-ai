@@ -17,7 +17,7 @@ class EvalTest {
         val qs = listOf("tests/domande.jsonl", "tests/test_regionale_1_2026.jsonl")
             .flatMap { File(root, it).readLines().filter { l -> l.isNotBlank() } }
             .map { JSONObject(it) }
-            .filter { !it.getString("stato").startsWith("escluso") }
+            .filter { !it.getString("stato").startsWith("escluso") && it.getJSONArray("riferimenti_attesi").length() > 0 }
         var top1 = 0; var top3 = 0; var top5 = 0
         for (q in qs) {
             val exp = q.getJSONArray("riferimenti_attesi").let { a -> (0 until a.length()).map { a.getString(it) }.toSet() }

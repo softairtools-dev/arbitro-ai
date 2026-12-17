@@ -1,0 +1,11 @@
+<resources>
+    <color name="bg">#12150E</color>
+    <color name="surface">#1C2116</color>
+    <color name="surface2">#262D1D</color>
+    <color name="line">#3E4A2C</color>
+    <color name="olive">#6B7F3A</color>
+    <color name="signal">#FF7A1A</color>
+    <color name="on_signal">#160E05</color>
+    <color name="text">#EEF0E6</color>
+    <color name="muted">#A7AE96</color>
+</resources>

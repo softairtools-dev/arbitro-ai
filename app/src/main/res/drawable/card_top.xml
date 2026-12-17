@@ -1,0 +1,4 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/signal"/><corners android:radius="12dp"/></shape></item>
+    <item android:left="5dp"><shape><solid android:color="@color/surface2"/><corners android:topRightRadius="12dp" android:bottomRightRadius="12dp"/></shape></item>
+</layer-list>
