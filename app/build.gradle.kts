@@ -31,9 +31,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     sourceSets["main"].assets.srcDirs(layout.buildDirectory.dir("generated/corpusAssets"))
 }
+
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 // Copia corpus e glossario dentro gli asset dell'APK
 val copyCorpus by tasks.registering(Copy::class) {
@@ -46,8 +47,8 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
-    // AI on-device (Gemma via LiteRT-LM). Versione dinamica: la prima build fissa quella risolta.
-    implementation("com.google.ai.edge.litertlm:litertlm-android:latest.release")
+    // AI on-device (Gemma via LiteRT-LM). Richiede Kotlin >= 2.3.
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.21.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }
