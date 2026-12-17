@@ -29,6 +29,7 @@
 Da tenere presenti perché l'app citerà questi riferimenti. **[fatto]**
 - Reg. di Gioco ed. 8: **due Art. 6.3** ("Figuranti" e "Comportamento non corretto di Difensori e/o Ribelli"); Art. 6.3 (Figuranti) salta la lett. d; **Art. 10 ha due lett. g**; Art. 13 salta la lett. d; Art. 14 salta la lett. q; Art. 15.2 ha due lett. c.
 - Manuale attuativo: **due Art. 3.3** ("Compiti dello Staff Arbitrale" e "La Tabella Arbitrale…").
+- Reg. di Gioco ed. 8, Art. 6 lett. a: scrive due volte "(PLR)" per il numero massimo di Difensori (4 e 5). La riga dei 5 è in blu, cioè PCR: quindi **PLR = 4, PCR = 5** (dedotto dal colore).
 - Comitati Regionali: manca l'Art. 2 (anche nell'indice); Art. 22 senza lett. g.
 Nel corpus i doppioni hanno id univoci (suffisso `-2`) e il titolo dell'articolo giusto, così la citazione resta inequivocabile.
 
