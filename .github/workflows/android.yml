@@ -20,6 +20,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.3"
+      - name: Versioni disponibili (diagnostica)
+        continue-on-error: true
+        run: |
+          curl -s https://dl.google.com/android/maven2/com/android/tools/r8/maven-metadata.xml | grep -o '<version>[^<]*' | tail -12
+          curl -s https://dl.google.com/android/maven2/com/google/ai/edge/litertlm/litertlm-android/maven-metadata.xml | grep -o '<version>[^<]*'
       - name: Test ricerca (set di domande)
         run: gradle :app:testDebugUnitTest --console=plain
       - name: Build APK
