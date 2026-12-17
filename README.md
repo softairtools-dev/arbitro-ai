@@ -27,5 +27,5 @@ app/           (futuro) codice dell'app Android
 - [x] Repository e struttura
 - [x] PDF dei regolamenti (6 documenti)
 - [x] Corpus strutturato (vedi docs/analisi-regolamenti.md)
-- [ ] Scelta architettura (on-device vs cloud)
+- [x] Scelta architettura: tutto on-device (docs/architettura.md)
 - [ ] Prototipo app

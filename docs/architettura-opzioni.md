@@ -1,4 +1,4 @@
-# Opzioni di architettura (bozza, da decidere)
+# Opzioni di architettura (storico: la scelta è in architettura.md)
 
 Il flusso è sempre lo stesso: **voce → testo (STT) → ricerca dei commi pertinenti (RAG) → risposta vincolata ai commi → voce (TTS)**.
 Cambia *dove* gira ciascun pezzo.
