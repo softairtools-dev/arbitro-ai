@@ -11,7 +11,8 @@ e che risponde **a voce**, basandosi **esclusivamente** sul testo del regolament
 ## Struttura
 ```
 regolamento/   PDF originale del regolamento FIGT (fonte unica)
-corpus/        Testo estratto e suddiviso per articoli/commi (JSON + Markdown) per il sistema RAG
+corpus/        Testo suddiviso per articolo/lettera (JSONL + Markdown) per il sistema RAG
+tools/         Script di estrazione e costruzione del corpus
 docs/          Note di progetto, scelte architetturali, valutazioni
 app/           (futuro) codice dell'app Android
 ```
@@ -24,7 +25,7 @@ app/           (futuro) codice dell'app Android
 
 ## Stato
 - [x] Repository e struttura
-- [ ] PDF del regolamento
-- [ ] Corpus strutturato
+- [x] PDF dei regolamenti (6 documenti)
+- [x] Corpus strutturato (vedi docs/analisi-regolamenti.md)
 - [ ] Scelta architettura (on-device vs cloud)
 - [ ] Prototipo app

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "reg-gioco-plr-pcr",
+    "titolo": "Regolamento di Gioco PLR & PCR",
+    "edizione": "8",
+    "data_edizione": "2026-01-31",
+    "categoria": "gioco",
+    "file_originale": "REG_PLR_PCR_ed-8.pdf",
+    "chunk": 279
+  },
+  {
+    "id": "manuale-attuativo",
+    "titolo": "Manuale attuativo organizzazione gara e campionati PLR & PCR",
+    "edizione": "1",
+    "data_edizione": "2024-01-01",
+    "categoria": "organizzazione",
+    "file_originale": "MANUALE-ATTUATIVO-per-lorganizzazione-e-la-gestione-di-una-plr-o-pcr_v1.pdf",
+    "chunk": 67
+  },
+  {
+    "id": "reg-settore-arbitrale",
+    "titolo": "Regolamento Settore Arbitrale",
+    "edizione": "10",
+    "data_edizione": "2020-03-20",
+    "categoria": "arbitri",
+    "file_originale": "Regolamento-Settore-Arbitrale-Ed.10-del-20.03.2020.pdf",
+    "chunk": 113
+  },
+  {
+    "id": "reg-giustizia-sportiva",
+    "titolo": "Regolamento di Giustizia Sportiva",
+    "edizione": "9",
+    "data_edizione": "2026-01-31",
+    "categoria": "giustizia",
+    "file_originale": "Regolamento-di-giustizia-sportiva_ed9.pdf",
+    "chunk": 111
+  },
+  {
+    "id": "reg-comitati-regionali",
+    "titolo": "Regolamento Comitati Regionali",
+    "edizione": "12",
+    "data_edizione": "2022-01-26",
+    "categoria": "federale",
+    "file_originale": "Regolamento-Comitati-Regional_12b.pdf",
+    "chunk": 168
+  },
+  {
+    "id": "specifica-punteggi",
+    "titolo": "Specifica su pubblicazione punteggi ufficiali",
+    "edizione": null,
+    "data_edizione": "2020-02-27",
+    "categoria": "organizzazione",
+    "file_originale": "SPECIFICA-SU-PUBBLICAZIONE-PUNTEGGI-UFFICIALI.pdf",
+    "chunk": 5
+  }
+]
