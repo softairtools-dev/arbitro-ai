@@ -19,4 +19,5 @@ Rigenerazione: `python tools/extract_lines.py PDF > build/lines/<nome>.json` per
 | `contiene_avviso` | testo in rosso |
 | `pagina`, `pagine` | pagine del PDF |
 | `in_vigore` | `false` per i documenti superati: l'app non li usa per rispondere |
+| `note` | correzioni a rimandi errati del PDF originale (da leggere insieme al testo) |
 | `testo` | testo integrale |

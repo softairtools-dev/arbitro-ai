@@ -11,6 +11,9 @@ DOCS = [
 HDR={'PLR & PCR','REGOLAMENTO DI GIOCO','ORGANIZZAZIONE PLR & PCR'}
 # Documenti superati: restano nel corpus per tracciabilità ma l'app NON deve usarli per rispondere
 SUPERATI={'specifica-punteggi': 'Superata dal Reg. di Gioco ed. 8 Art. 13 lett. h (classifica ufficiale entro 24 ore). Confermato da Marco il 17/12/2026.'}
+# Rimandi errati nei PDF originali: nota mostrata/letta insieme al testo
+ERRATA={'Art. 22 Lett. g del Regolamento dei Comitati Regionali': "Nota: il rimando all'Art. 22 lett. g dei Comitati Regionali è un probabile refuso; nell'ed. 12 la regola è all'Art. 22 lett. f.",
+        'Art. 22 Lett.g del Regolamento dei Comitati Regionali': "Nota: il rimando all'Art. 22 lett. g dei Comitati Regionali è un probabile refuso; nell'ed. 12 la regola è all'Art. 22 lett. f."}
 RE_TIT = re.compile(r'^TITOLO\s+([IVXL]+)\s*°?\s*[-–]?\s*(.*)$', re.I)
 RE_ART = re.compile(r'^ART\.?\s*(\d+(?:\.\d+)?(?:\s*bis)?)\s*[-–:]?\s*(.*)$', re.I)
 RE_LET = re.compile(r'^Lett\.?\s*([a-z])\b\.?\s*[-–.]?\s*(.*)$', re.I)
@@ -111,7 +114,7 @@ def build(key, fname, title, ed, date, cat):
             riferimento=f"{title}, Ed. {ed} – {ref}" if ed else f"{title} – {ref}",
             disciplina=disc, pagina=c['page'], pagine=sorted({l['page'] for l in c['lines']}),
             novita=any(l['hl'] for l in c['lines']), contiene_avviso=any(l['col']=='RED' for l in c['lines']),
-            in_vigore=key not in SUPERATI, testo=testo, varianti=var if len(var)>1 or 'comune' not in var else None))
+            in_vigore=key not in SUPERATI, note=[v for k,v in ERRATA.items() if k.lower() in re.sub(r'\s+',' ',testo).lower()] or None, testo=testo, varianti=var if len(var)>1 or 'comune' not in var else None))
     return out, preamble
 if __name__=='__main__':
     os.makedirs(sys.argv[1],exist_ok=True); allc=[]; meta=[]

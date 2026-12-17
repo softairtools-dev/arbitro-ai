@@ -2,6 +2,8 @@
 
 > **[fatto]** = verificato sul testo dei PDF · **[ipotesi]** = mia deduzione, da confermare con la Federazione/un arbitro.
 
+**Edizioni:** secondo Marco i 6 PDF sono gli ultimi pubblicati sul sito ufficiale FIGT (scaricati il 17/12/2026): vengono trattati come edizioni in vigore.
+
 ## 1. Qualità dei PDF
 | Documento | Ed. / data | Pagine | Testo | Note |
 |---|---|---|---|---|
@@ -19,7 +21,7 @@
 ## 2. Conflitti e documenti superati
 1. **[fatto] Specifica punteggi (2020) superata.** Dice classifica ufficiale entro **48 ore** e pubblicazione su figt.it; il Reg. di Gioco ed. 8, Art. 13 lett. h, dice **24 ore** e trasmissione alle ASD tramite gruppo comune. Inoltre cita l'Art. 13 lett. h/i e lett. e di regolamenti PLR e PCR *separati*, che non esistono più. **Decisione (Marco, 17/12/2026): vale 24 ore, la Specifica è superata.** Nel corpus resta per tracciabilità ma ha `in_vigore: false` e l'app la ignora.
 2. **[fatto] Settore Arbitrale ed. 10 (2020) precede l'unificazione PLR+PCR.** Agli Art. 15.3, 15.4, 16.1, 16.2 parla di "Regolamento di Gioco Pattuglia a Lungo Raggio" e "...Corto Raggio" come documenti distinti. **[ipotesi]** Le liste di controlli e documenti ufficiali lì elencate potrebbero non coincidere più con il Reg. di Gioco ed. 8 (Art. 12, 15). In caso di conflitto deve prevalere il Reg. di Gioco ed. 8.
-3. **[fatto] Rimando sbagliato:** Reg. di Gioco ed. 8 Art. 1 lett. m e Settore Arbitrale Art. 13.0 rimandano a "Art. 22 **lett. g** del Regolamento Comitati Regionali". Nell'ed. 12 l'Art. 22 **non ha la lettera g** (passa da f a h); la regola dell'arbitro al seguito è alla **lett. f**. **[ipotesi]** Esiste un'edizione dei Comitati Regionali più recente della 12, oppure è un refuso. Una ricerca sul sito FIGT mostra l'ed. 12 come ultima pubblicata, ma non è una prova definitiva.
+3. **[fatto] Rimando sbagliato:** Reg. di Gioco ed. 8 Art. 1 lett. m e Settore Arbitrale Art. 13.0 rimandano a "Art. 22 **lett. g** del Regolamento Comitati Regionali". Nell'ed. 12 l'Art. 22 **non ha la lettera g** (passa da f a h); la regola dell'arbitro al seguito è alla **lett. f**. **[ipotesi]** Esiste un'edizione dei Comitati Regionali più recente della 12, oppure è un refuso. Una ricerca sul sito FIGT mostra l'ed. 12 come ultima pubblicata e Marco conferma che i PDF sono gli ultimi scaricati dal sito ufficiale (17/12/2026). **Decisione: trattato come refuso.** I due chunk interessati hanno il campo `note` con la correzione verso la lett. f, che l'app legge insieme alla risposta.
 4. **[fatto] Manuale attuativo ed. 1 (2024) è più vecchio del Reg. di Gioco ed. 8 (2026).** I rimandi che ho controllato (Art. 6.1 c, 6.2 d, 9 f del Reg. di Gioco; composizione Commissione di Gara = Capo Arbitro + 2 arbitri) tornano. Non ho fatto un confronto completo regola per regola.
 5. **[fatto] Documenti citati ma non forniti:** "Manuale Finali Nazionali" (Reg. di Gioco Art. 1 lett. c) e lo Statuto FIGT. Domande su questi temi riceveranno "non presente nel regolamento".
 
