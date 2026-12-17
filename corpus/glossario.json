@@ -1,0 +1,20 @@
+{
+  "_nota": "Sinonimi del parlato da campo verso i termini del regolamento. Usato per espandere la domanda prima della ricerca. Da arricchire con Marco.",
+  "attaccante": ["incursore", "pattuglia incursori"],
+  "attaccanti": ["incursori", "pattuglia incursori"],
+  "squadra": ["pattuglia", "pattuglia incursori", "ASD"],
+  "obj": ["obbiettivo"],
+  "obiettivo": ["obbiettivo"],
+  "far uscire": ["dichiarare colpito", "eliminazione"],
+  "eliminato": ["colpito"],
+  "ammonire": ["sanzionare", "penalità", "irregolarità"],
+  "ammonizione": ["penalità", "sanzione", "richiamo"],
+  "prova speciale": ["prova", "fase E", "obbiettivo di tipo E", "azione da compiere"],
+  "problema tecnico": ["problematica", "parziale esecuzione", "sospensione"],
+  "fuoco amico": ["blu su blu", "compagno di squadra"],
+  "sparato": ["colpito", "pallino espulso"],
+  "attraversare": ["transitare", "passare all'interno della zona obbiettivo"],
+  "finestra": ["finestra di attacco"],
+  "uscita": ["porta out"],
+  "ingresso": ["porta in"]
+}
