@@ -18,4 +18,5 @@ Rigenerazione: `python tools/extract_lines.py PDF > build/lines/<nome>.json` per
 | `novita` | parte evidenziata in giallo (modifica dell'edizione corrente) |
 | `contiene_avviso` | testo in rosso |
 | `pagina`, `pagine` | pagine del PDF |
+| `in_vigore` | `false` per i documenti superati: l'app non li usa per rispondere |
 | `testo` | testo integrale |

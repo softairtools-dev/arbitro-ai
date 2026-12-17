@@ -1,4 +1,6 @@
 # Specifica su pubblicazione punteggi ufficiali
+
+> ⚠️ **SUPERATA – non usare per le risposte.** Vale il Regolamento di Gioco ed. 8, Art. 13 lett. h: classifica ufficiale entro **24 ore** (confermato da Marco, 17/12/2026).
 Data edizione: 2020-02-27 · Fonte: `SPECIFICA-SU-PUBBLICAZIONE-PUNTEGGI-UFFICIALI.pdf` · 5 chunk
 
 

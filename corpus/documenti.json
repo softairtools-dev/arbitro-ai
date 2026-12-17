@@ -6,7 +6,9 @@
     "data_edizione": "2026-01-31",
     "categoria": "gioco",
     "file_originale": "REG_PLR_PCR_ed-8.pdf",
-    "chunk": 279
+    "chunk": 279,
+    "in_vigore": true,
+    "nota": null
   },
   {
     "id": "manuale-attuativo",
@@ -15,7 +17,9 @@
     "data_edizione": "2024-01-01",
     "categoria": "organizzazione",
     "file_originale": "MANUALE-ATTUATIVO-per-lorganizzazione-e-la-gestione-di-una-plr-o-pcr_v1.pdf",
-    "chunk": 67
+    "chunk": 67,
+    "in_vigore": true,
+    "nota": null
   },
   {
     "id": "reg-settore-arbitrale",
@@ -24,7 +28,9 @@
     "data_edizione": "2020-03-20",
     "categoria": "arbitri",
     "file_originale": "Regolamento-Settore-Arbitrale-Ed.10-del-20.03.2020.pdf",
-    "chunk": 113
+    "chunk": 113,
+    "in_vigore": true,
+    "nota": null
   },
   {
     "id": "reg-giustizia-sportiva",
@@ -33,7 +39,9 @@
     "data_edizione": "2026-01-31",
     "categoria": "giustizia",
     "file_originale": "Regolamento-di-giustizia-sportiva_ed9.pdf",
-    "chunk": 111
+    "chunk": 111,
+    "in_vigore": true,
+    "nota": null
   },
   {
     "id": "reg-comitati-regionali",
@@ -42,7 +50,9 @@
     "data_edizione": "2022-01-26",
     "categoria": "federale",
     "file_originale": "Regolamento-Comitati-Regional_12b.pdf",
-    "chunk": 168
+    "chunk": 168,
+    "in_vigore": true,
+    "nota": null
   },
   {
     "id": "specifica-punteggi",
@@ -51,6 +61,8 @@
     "data_edizione": "2020-02-27",
     "categoria": "organizzazione",
     "file_originale": "SPECIFICA-SU-PUBBLICAZIONE-PUNTEGGI-UFFICIALI.pdf",
-    "chunk": 5
+    "chunk": 5,
+    "in_vigore": false,
+    "nota": "Superata dal Reg. di Gioco ed. 8 Art. 13 lett. h (classifica ufficiale entro 24 ore). Confermato da Marco il 17/12/2026."
   }
 ]

@@ -17,7 +17,7 @@
 **[fatto]** Il significato dei colori è stato preservato: ogni chunk ha `disciplina` (PLR / PCR / entrambe) e, se misto, `varianti` separate. Le parti gialle sono marcate `novita: true`.
 
 ## 2. Conflitti e documenti superati
-1. **[fatto] Specifica punteggi (2020) superata.** Dice classifica ufficiale entro **48 ore** e pubblicazione su figt.it; il Reg. di Gioco ed. 8, Art. 13 lett. h, dice **24 ore** e trasmissione alle ASD tramite gruppo comune. Inoltre cita l'Art. 13 lett. h/i e lett. e di regolamenti PLR e PCR *separati*, che non esistono più. **Raccomandazione: escluderla dalle risposte** (nel corpus è presente ma marcata categoria "organizzazione"; propongo di disattivarla).
+1. **[fatto] Specifica punteggi (2020) superata.** Dice classifica ufficiale entro **48 ore** e pubblicazione su figt.it; il Reg. di Gioco ed. 8, Art. 13 lett. h, dice **24 ore** e trasmissione alle ASD tramite gruppo comune. Inoltre cita l'Art. 13 lett. h/i e lett. e di regolamenti PLR e PCR *separati*, che non esistono più. **Decisione (Marco, 17/12/2026): vale 24 ore, la Specifica è superata.** Nel corpus resta per tracciabilità ma ha `in_vigore: false` e l'app la ignora.
 2. **[fatto] Settore Arbitrale ed. 10 (2020) precede l'unificazione PLR+PCR.** Agli Art. 15.3, 15.4, 16.1, 16.2 parla di "Regolamento di Gioco Pattuglia a Lungo Raggio" e "...Corto Raggio" come documenti distinti. **[ipotesi]** Le liste di controlli e documenti ufficiali lì elencate potrebbero non coincidere più con il Reg. di Gioco ed. 8 (Art. 12, 15). In caso di conflitto deve prevalere il Reg. di Gioco ed. 8.
 3. **[fatto] Rimando sbagliato:** Reg. di Gioco ed. 8 Art. 1 lett. m e Settore Arbitrale Art. 13.0 rimandano a "Art. 22 **lett. g** del Regolamento Comitati Regionali". Nell'ed. 12 l'Art. 22 **non ha la lettera g** (passa da f a h); la regola dell'arbitro al seguito è alla **lett. f**. **[ipotesi]** Esiste un'edizione dei Comitati Regionali più recente della 12, oppure è un refuso. Una ricerca sul sito FIGT mostra l'ed. 12 come ultima pubblicata, ma non è una prova definitiva.
 4. **[fatto] Manuale attuativo ed. 1 (2024) è più vecchio del Reg. di Gioco ed. 8 (2026).** I rimandi che ho controllato (Art. 6.1 c, 6.2 d, 9 f del Reg. di Gioco; composizione Commissione di Gara = Capo Arbitro + 2 arbitri) tornano. Non ho fatto un confronto completo regola per regola.
@@ -38,4 +38,4 @@ Nel corpus i doppioni hanno id univoci (suffisso `-2`) e il titolo dell'articolo
 2. Reg. Giustizia Sportiva ed. 9 → sanzioni, ricorsi
 3. Manuale attuativo ed. 1 → organizzazione gara
 4. Reg. Settore Arbitrale ed. 10, Reg. Comitati Regionali ed. 12 → solo dove non contraddicono i precedenti
-5. Specifica punteggi 2020 → esclusa
+5. Specifica punteggi 2020 → esclusa (`in_vigore: false`)
